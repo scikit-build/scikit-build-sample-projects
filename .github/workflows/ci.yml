@@ -42,7 +42,7 @@ jobs:
       run: |
         $bin = Split-Path (Get-ChildItem C:\ProgramData\chocolatey\lib\mingw -Recurse -Filter gfortran.exe | Select-Object -First 1).FullName
         "$bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-    - uses: astral-sh/setup-uv@v10.3.3
+    - uses: astral-sh/setup-uv@v10.4.0
     - run: uvx nox -s ${{ matrix.session }}
 
   cibuildwheel:
@@ -55,7 +55,7 @@ jobs:
     name: cibw ${{ matrix.package }} on ${{ matrix.runs-on }}
     steps:
     - uses: actions/checkout@v7
-    - uses: astral-sh/setup-uv@v10.3.3
+    - uses: astral-sh/setup-uv@v10.4.0
     - uses: pypa/cibuildwheel@v4.3
       with:
           package-dir: projects/${{ matrix.package }}
